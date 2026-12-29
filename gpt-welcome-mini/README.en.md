@@ -1,4 +1,4 @@
-# Welcome Mini
+# GPT Welcome Mini
 
 [简体中文](README.md) · **English**
 
@@ -6,29 +6,29 @@ A minimalist launch animation for the ChatGPT desktop app on macOS. Open ChatGPT
 
 ![Light and dark motion preview with placeholder content](Assets/preview.gif)
 
-[Download 1.2.0 · Apple Silicon](https://github.com/starfishmao/open-projects/raw/refs/heads/main/welcome-mini/Downloads/Welcome-Mini-1.2.0-arm64.zip) · [Checksum](Downloads/SHA256SUMS) · [简体中文](README.md)
+[Download 1.2.0 · Apple Silicon](https://github.com/starfishmao/open-projects/raw/refs/heads/main/gpt-welcome-mini/Downloads/GPT-Welcome-Mini-1.2.0-arm64.zip) · [Checksum](Downloads/SHA256SUMS) · [简体中文](README.md)
 
 [Install](#install) · [Settings and preview](#settings-and-preview) · [Animation timing](#animation-timing) · [Troubleshooting](#troubleshooting) · [Build locally](#build-locally) · [Uninstall and upgrade](#uninstall-and-upgrade)
 
 ## Install
 
-**Check compatibility first.** The download targets Apple silicon (arm64) running macOS 14 or later. Intel Macs are untested. Welcome Mini checks both the application path, `/Applications/ChatGPT.app`, and the bundle ID, `com.openai.codex`. Run these commands in Terminal if you’re unsure. The expected results are `arm64` and `com.openai.codex`, respectively.
+**Check compatibility first.** The download targets Apple silicon (arm64) running macOS 14 or later. Intel Macs are untested. GPT Welcome Mini checks both the application path, `/Applications/ChatGPT.app`, and the bundle ID, `com.openai.codex`. Run these commands in Terminal if you’re unsure. The expected results are `arm64` and `com.openai.codex`, respectively.
 
 ```sh
 uname -m
 plutil -extract CFBundleIdentifier raw -o - /Applications/ChatGPT.app/Contents/Info.plist
 ```
 
-1. Download **Welcome-Mini-1.2.0-arm64.zip** above. To verify it, run `shasum -a 256 Welcome-Mini-1.2.0-arm64.zip` in the download directory and compare the entire hash with the [published checksum](Downloads/SHA256SUMS).
-2. Extract the ZIP and keep the folder together. The installer looks for `Welcome Mini.app` alongside the script. If you used Bloom, run its original uninstaller first. Disable any other splash helpers.
-3. Double-click **Install.command**. It verifies the signature and bundle ID, copies the helper to `~/Applications/Welcome Mini.app`, and registers a background job for your account. Close Terminal once you see “Installed.” If prompted, review the background item in System Settings.
+1. Download **GPT-Welcome-Mini-1.2.0-arm64.zip** above. To verify it, run `shasum -a 256 GPT-Welcome-Mini-1.2.0-arm64.zip` in the download directory and compare the entire hash with the [published checksum](Downloads/SHA256SUMS).
+2. Extract the ZIP and keep the folder together. The installer looks for `GPT Welcome Mini.app` alongside the script. If you used Bloom, run its original uninstaller first. Disable any other splash helpers.
+3. Double-click **Install.command**. It verifies the signature and bundle ID, copies the helper to `~/Applications/GPT Welcome Mini.app`, and registers a background job for your account. Close Terminal once you see “Installed.” If prompted, review the background item in System Settings.
 4. Open ChatGPT, quit it with **⌘Q**, then reopen it from the Dock. Keep the window in front. If the mark unfolds in the center and opens onto your home screen, automatic playback is working.
 
 > The download is ad hoc signed and has not been notarized by Apple. If macOS blocks it, review the code and [build locally](#build-locally). Leave system protections enabled.
 
 ## Settings and preview
 
-Press **⌘Space**, search for **Welcome Mini**, and open it. **Save & Preview** opens or activates ChatGPT and plays over its live window. The three lines in the GIF above stand in for the content of your window.
+Press **⌘Space**, search for **GPT Welcome Mini**, and open it. **Save & Preview** opens or activates ChatGPT and plays over its live window. The three lines in the GIF above stand in for the content of your window.
 
 | Setting | Default | When to change it |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ Mini keeps the animation simple. Light mode uses black strokes on white. Dark mo
 
 ### How readiness works
 
-Welcome Mini uses macOS application notifications to detect a new process and looks for a visible foreground window for up to 12 seconds. Once playback starts, adaptive mode matches the process ID and file creation time against the current launch’s main-process log in `~/Library/Logs/com.openai.codex`. Delays below start when the helper detects a primary-window event.
+GPT Welcome Mini uses macOS application notifications to detect a new process and looks for a visible foreground window for up to 12 seconds. Once playback starts, adaptive mode matches the process ID and file creation time against the current launch’s main-process log in `~/Library/Logs/com.openai.codex`. Delays below start when the helper detects a primary-window event.
 
 | Primary-window event | Delay before exit |
 | --- | --- |
@@ -63,7 +63,7 @@ Welcome Mini uses macOS application notifications to detect a new process and lo
 | Successful `desktop_startup_readiness_v1` | About 0.16 s |
 | `app routes mounted` | About 1.2 s to allow the page to render |
 
-The earliest exit wins, with the first 0.92 seconds always reserved for the opening. With no matching signal, the exit begins about 30 seconds into playback. Welcome Mini cannot speed up ChatGPT or diagnose network, CPU, or memory bottlenecks.
+The earliest exit wins, with the first 0.92 seconds always reserved for the opening. With no matching signal, the exit begins about 30 seconds into playback. GPT Welcome Mini cannot speed up ChatGPT or diagnose network, CPU, or memory bottlenecks.
 
 **Privacy.** The helper positions an overlay using window coordinates and dimensions. It takes no screenshots, makes no changes to ChatGPT, and needs no API key. It reads logs only during adaptive startup and never saves or uploads their contents. Manual previews simulate the wait.
 
@@ -80,10 +80,10 @@ The earliest exit wins, with the first 0.92 seconds always reserved for the open
 To check the background job, run this read-only command in Terminal. Look for `state = running`. If the service is missing, check that installation completed and that macOS allows the background item.
 
 ```sh
-launchctl print "gui/$(id -u)/io.github.starfishmao.welcomemini"
+launchctl print "gui/$(id -u)/io.github.starfishmao.gptwelcomemini"
 ```
 
-When [reporting an issue](https://github.com/starfishmao/open-projects/issues), include the Welcome Mini, macOS, and ChatGPT versions, whether manual preview works, and steps to reproduce after a full quit. Omit full logs and private conversations.
+When [reporting an issue](https://github.com/starfishmao/open-projects/issues), include the GPT Welcome Mini, macOS, and ChatGPT versions, whether manual preview works, and steps to reproduce after a full quit. Omit full logs and private conversations.
 
 ## Build locally
 
@@ -91,19 +91,19 @@ You’ll need Git and Xcode Command Line Tools. Run `xcode-select --install` if 
 
 ```sh
 git clone --depth 1 https://github.com/starfishmao/open-projects.git
-cd open-projects/welcome-mini
+cd open-projects/gpt-welcome-mini
 bash Scripts/test.sh
 bash Scripts/build.sh
 ```
 
-Tests cover both themes, all three intensities, fast and slow launches, and simulated log writes split across reads. The build script compiles Swift for the current architecture, generates the icon, then signs and verifies `build/Welcome Mini.app`. To install, run `bash Install.command` from the same directory. The installer rebuilds from source and registers the helper.
+Tests cover both themes, all three intensities, fast and slow launches, and simulated log writes split across reads. The build script compiles Swift for the current architecture, generates the icon, then signs and verifies `build/GPT Welcome Mini.app`. To install, run `bash Install.command` from the same directory. The installer rebuilds from source and registers the helper.
 
 Start with [Art.swift](Sources/Art.swift) for drawing and motion, [Readiness.swift](Sources/Readiness.swift) for timing and breathing parameters, or [Host.swift](Sources/Host.swift) for window tracking and settings.
 
 ## Uninstall and upgrade
 
-Double-click **Uninstall.command** in the extracted folder, type `Y`, and press Return. The script stops the job and moves the helper and `~/Library/LaunchAgents/io.github.starfishmao.welcomemini.plist` to the Trash. It keeps preferences and leaves ChatGPT and your chats untouched. To upgrade, uninstall the previous version first, then run the new installer.
+Double-click **Uninstall.command** in the extracted folder, type `Y`, and press Return. The script stops the job and moves the helper and `~/Library/LaunchAgents/io.github.starfishmao.gptwelcomemini.plist` to the Trash. It keeps preferences and leaves ChatGPT and your chats untouched. To upgrade, uninstall the previous version first, then run the new installer.
 
 ## Attribution
 
-Welcome Mini is an independent community project with no affiliation with OpenAI, Apple or GPT Welcome. OpenAI’s brand animation inspired the design. The code uses the repository’s [MIT license](../LICENSE). ChatGPT, Codex and related marks belong to OpenAI. The code license grants no rights to those marks. Review the [OpenAI brand guidelines](https://openai.com/brand/) before redistribution.
+GPT Welcome Mini is an independent community project with no affiliation with OpenAI, Apple or GPT Welcome. OpenAI’s brand animation inspired the design. The code uses the repository’s [MIT license](../LICENSE). ChatGPT, Codex and related marks belong to OpenAI. The code license grants no rights to those marks. Review the [OpenAI brand guidelines](https://openai.com/brand/) before redistribution.

@@ -1,4 +1,4 @@
-# Welcome Mini
+# GPT Welcome Mini
 
 **简体中文** · [English](README.en.md)
 
@@ -6,7 +6,7 @@
 
 ![浅色与深色动画，底层内容为示意图](Assets/preview.gif)
 
-[下载 1.2.0 · Apple Silicon](https://github.com/starfishmao/open-projects/raw/refs/heads/main/welcome-mini/Downloads/Welcome-Mini-1.2.0-arm64.zip) · [校验值](Downloads/SHA256SUMS) · [English](README.en.md)
+[下载 1.2.0 · Apple Silicon](https://github.com/starfishmao/open-projects/raw/refs/heads/main/gpt-welcome-mini/Downloads/GPT-Welcome-Mini-1.2.0-arm64.zip) · [校验值](Downloads/SHA256SUMS) · [English](README.en.md)
 
 [安装](#安装) · [设置与预览](#设置与预览) · [动画时序](#动画时序) · [常见问题](#常见问题) · [本地构建](#本地构建) · [卸载与升级](#卸载与升级)
 
@@ -19,16 +19,16 @@ uname -m
 plutil -extract CFBundleIdentifier raw -o - /Applications/ChatGPT.app/Contents/Info.plist
 ```
 
-1. 下载页首的 **Welcome-Mini-1.2.0-arm64.zip**。如需核对文件，在下载目录运行 `shasum -a 256 Welcome-Mini-1.2.0-arm64.zip`，与[发布的校验值](Downloads/SHA256SUMS)逐位比对。
-2. 解压并保留整个文件夹。安装脚本需要同目录的 `Welcome Mini.app`。如果装过旧版 Bloom，请先用旧版卸载工具移除它，并停用其他开屏助手。
-3. 双击 **Install.command**。脚本会验证签名和应用标识，将助手复制到 `~/Applications/Welcome Mini.app`，再注册当前用户的后台启动项。看到「安装完成」后即可关闭终端。若 macOS 提示审核后台项目，请在系统设置中确认。
+1. 下载页首的 **GPT-Welcome-Mini-1.2.0-arm64.zip**。如需核对文件，在下载目录运行 `shasum -a 256 GPT-Welcome-Mini-1.2.0-arm64.zip`，与[发布的校验值](Downloads/SHA256SUMS)逐位比对。
+2. 解压并保留整个文件夹。安装脚本需要同目录的 `GPT Welcome Mini.app`。如果装过旧版 Bloom，请先用旧版卸载工具移除它，并停用其他开屏助手。
+3. 双击 **Install.command**。脚本会验证签名和应用标识，将助手复制到 `~/Applications/GPT Welcome Mini.app`，再注册当前用户的后台启动项。看到「安装完成」后即可关闭终端。若 macOS 提示审核后台项目，请在系统设置中确认。
 4. 打开 ChatGPT，按 **⌘Q** 完全退出，然后从 Dock 重新打开并保持窗口在前台。看到图标在窗口中央展开、随后露出主页，就说明自动播放已生效。
 
 > 下载包采用本地临时签名，未经 Apple 公证。若 macOS 阻止打开，建议先审阅源码，再按[本地构建](#本地构建)操作。无需关闭系统安全保护。
 
 ## 设置与预览
 
-按 **⌘空格** 搜索并打开 **Welcome Mini**。点击「保存并预览」会打开或激活 ChatGPT，在实际窗口上播放。上方 GIF 用三条横线代替窗口内容，实际使用时能看到原来的页面。
+按 **⌘空格** 搜索并打开 **GPT Welcome Mini**。点击「保存并预览」会打开或激活 ChatGPT，在实际窗口上播放。上方 GIF 用三条横线代替窗口内容，实际使用时能看到原来的页面。
 
 | 设置 | 默认值 | 何时调整 |
 | --- | --- | --- |
@@ -80,10 +80,10 @@ Mini 指的是画面的克制。浅色用白底黑线，深色用深灰底（`#1
 如需检查后台项，在终端运行以下只读命令。找到 `state = running` 表示助手正在运行。若找不到服务，请检查安装是否完成，以及系统是否允许该后台项。
 
 ```sh
-launchctl print "gui/$(id -u)/io.github.starfishmao.welcomemini"
+launchctl print "gui/$(id -u)/io.github.starfishmao.gptwelcomemini"
 ```
 
-[反馈问题](https://github.com/starfishmao/open-projects/issues)时请注明 Welcome Mini、macOS 和 ChatGPT 的版本、能否手动预览，以及完全退出后的复现步骤。请勿附上完整日志或私人对话。
+[反馈问题](https://github.com/starfishmao/open-projects/issues)时请注明 GPT Welcome Mini、macOS 和 ChatGPT 的版本、能否手动预览，以及完全退出后的复现步骤。请勿附上完整日志或私人对话。
 
 ## 本地构建
 
@@ -91,19 +91,19 @@ launchctl print "gui/$(id -u)/io.github.starfishmao.welcomemini"
 
 ```sh
 git clone --depth 1 https://github.com/starfishmao/open-projects.git
-cd open-projects/welcome-mini
+cd open-projects/gpt-welcome-mini
 bash Scripts/test.sh
 bash Scripts/build.sh
 ```
 
-测试覆盖深浅色、三档呼吸、快慢启动和模拟日志分段写入。构建脚本使用当前架构编译 Swift 源码、生成图标、签名并验证 `build/Welcome Mini.app`。确认要安装时，在同一目录执行 `bash Install.command`，脚本会从源码重新构建并注册助手。
+测试覆盖深浅色、三档呼吸、快慢启动和模拟日志分段写入。构建脚本使用当前架构编译 Swift 源码、生成图标、签名并验证 `build/GPT Welcome Mini.app`。确认要安装时，在同一目录执行 `bash Install.command`，脚本会从源码重新构建并注册助手。
 
 修改动画可从 [Art.swift](Sources/Art.swift) 开始。等待逻辑和呼吸参数见 [Readiness.swift](Sources/Readiness.swift)，窗口跟踪和设置界面见 [Host.swift](Sources/Host.swift)。
 
 ## 卸载与升级
 
-双击下载包内的 **Uninstall.command**，输入 `Y` 并回车。脚本停止后台项，把助手和 `~/Library/LaunchAgents/io.github.starfishmao.welcomemini.plist` 移到废纸篓。偏好设置会保留，ChatGPT 和聊天数据不受影响。升级时先卸载旧版，再运行新版安装脚本。
+双击下载包内的 **Uninstall.command**，输入 `Y` 并回车。脚本停止后台项，把助手和 `~/Library/LaunchAgents/io.github.starfishmao.gptwelcomemini.plist` 移到废纸篓。偏好设置会保留，ChatGPT 和聊天数据不受影响。升级时先卸载旧版，再运行新版安装脚本。
 
 ## 项目说明
 
-Welcome Mini 是独立开发的社区项目，与 OpenAI、Apple 或 GPT Welcome 项目没有隶属关系。设计灵感来自 OpenAI 的品牌动画。代码采用仓库的 [MIT 许可证](../LICENSE)。ChatGPT、Codex 及相关标志归 OpenAI 所有，代码许可证不授予品牌授权。再分发前请查阅 [OpenAI 品牌指引](https://openai.com/brand/)。
+GPT Welcome Mini 是独立开发的社区项目，与 OpenAI、Apple 或 GPT Welcome 项目没有隶属关系。设计灵感来自 OpenAI 的品牌动画。代码采用仓库的 [MIT 许可证](../LICENSE)。ChatGPT、Codex 及相关标志归 OpenAI 所有，代码许可证不授予品牌授权。再分发前请查阅 [OpenAI 品牌指引](https://openai.com/brand/)。
