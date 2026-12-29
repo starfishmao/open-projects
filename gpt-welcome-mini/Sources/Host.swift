@@ -186,7 +186,7 @@ private final class Player: NSObject {
         onFinish?(finished && (!previewOnly || (count>15 && checkedOrder && !p.isVisible)))
     }
 }
-private final class WelcomeMini: NSObject,NSApplicationDelegate {
+private final class GPTWelcomeMini: NSObject,NSApplicationDelegate {
     private let player=Player()
     private var wait: Timer?
     private var armed: NSRunningApplication?
@@ -278,7 +278,7 @@ private final class WelcomeMini: NSObject,NSApplicationDelegate {
         settingsOpen=true
         defer {settingsOpen=false}
         let dialog=NSAlert()
-        dialog.messageText=tr("Welcome Mini 开屏动画", "Welcome Mini")
+        dialog.messageText=tr("GPT Welcome Mini 开屏动画", "GPT Welcome Mini")
         dialog.informativeText=tr("启动时播放一次。等待期间单击可跳过。仅在本机匹配本次启动日志中的就绪标记。开启呼吸动画后，预览会展示两个周期。", "Plays once on launch. Click to skip while waiting. Readiness is checked locally in the current startup log. Preview shows two breathing cycles when enabled.")
         let options=NSView(frame:NSRect(x:0,y:0,width:325,height:139))
         let toggle=NSButton(checkboxWithTitle:tr("自动播放开屏动画", "Play automatically on launch"),target:nil,action:nil)
@@ -317,7 +317,7 @@ private final class WelcomeMini: NSObject,NSApplicationDelegate {
 @main struct Main {
     static func main() {
         let app=NSApplication.shared
-        let helper=WelcomeMini()
+        let helper=GPTWelcomeMini()
         app.delegate=helper
         withExtendedLifetime(helper) {app.run()}
     }
